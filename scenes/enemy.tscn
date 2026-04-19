@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/EnemyController.cs" id="1_7p1mj"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_md0e3"]
+radius = 16.0
+height = 48.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4ra3w"]
+size = Vector2(36, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5uy6h"]
+size = Vector2(40, 40)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1465809209]
+collision_layer = 2
+collision_mask = 21
+script = ExtResource("1_7p1mj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=417336570]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=479964245]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1346573797]
+shape = SubResource("CapsuleShape2D_md0e3")
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=257745197]
+collision_layer = 0
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1974640978]
+shape = SubResource("RectangleShape2D_4ra3w")
+
+[node name="AttackHitBox" type="Area2D" parent="." unique_id=411137878]
+position = Vector2(-40, 0)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitBox" unique_id=1793037984]
+shape = SubResource("RectangleShape2D_5uy6h")

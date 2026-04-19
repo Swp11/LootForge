@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/BossRustGolem.cs" id="1_if42r"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5xkdh"]
+radius = 40.0
+height = 100.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pclkp"]
+size = Vector2(80, 120)
+
+[node name="Boss_RustGolem" type="CharacterBody2D" unique_id=1590421901]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_if42r")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1935286406]
+scale = Vector2(2, 2)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1342822048]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1191362339]
+shape = SubResource("CapsuleShape2D_5xkdh")
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=1748306567]
+collision_layer = 0
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=149214120]
+shape = SubResource("RectangleShape2D_pclkp")
+
+[node name="SlagSpawner" type="Node2D" parent="." unique_id=1370804111]

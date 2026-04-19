@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/DungeonScene.cs" id="1_fvacq"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_ys5p8"]
+[ext_resource type="Script" path="res://scripts/PlayerController.cs" id="3_hsn05"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="4_etlrv"]
+[ext_resource type="Script" path="res://scripts/HUDController.cs" id="5_tkjml"]
+
+[node name="Dungeon" type="Node2D" unique_id=99455075]
+script = ExtResource("1_fvacq")
+
+[node name="RoomContainer" type="Node2D" parent="." unique_id=1473478852]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=251911664 instance=ExtResource("2_ys5p8")]
+position = Vector2(200, 400)
+collision_mask = 22
+script = ExtResource("3_hsn05")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1839584704 instance=ExtResource("4_etlrv")]
+layer = 10
+script = ExtResource("5_tkjml")

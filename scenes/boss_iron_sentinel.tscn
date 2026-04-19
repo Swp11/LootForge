@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/BossIronSentinel.cs" id="1_yu0ix"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_y1pvf"]
+radius = 45.0
+height = 110.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xnp4p"]
+size = Vector2(90, 120)
+
+[node name="Boss_IronSentinel" type="CharacterBody2D" unique_id=785994884]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_yu0ix")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1488145518]
+scale = Vector2(2, 2)
+
+[node name="ShieldSprite" type="Sprite2D" parent="." unique_id=534668778]
+position = Vector2(60, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=920370097]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1219768473]
+shape = SubResource("CapsuleShape2D_y1pvf")
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=249259233]
+collision_layer = 0
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1779096751]
+shape = SubResource("RectangleShape2D_xnp4p")
+
+[node name="MissileSpawner" type="Node2D" parent="." unique_id=1334505711]

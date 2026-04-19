@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/BossArenaScene.cs" id="1_7okkn"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_84w8w"]
+[ext_resource type="Script" path="res://scripts/PlayerController.cs" id="3_6wr5o"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="4_vi6v3"]
+[ext_resource type="Script" path="res://scripts/HUDController.cs" id="5_cwigj"]
+
+[node name="BossArena" type="Node2D" unique_id=183448396]
+script = ExtResource("1_7okkn")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1305873179]
+z_index = -1
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=251911664 instance=ExtResource("2_84w8w")]
+position = Vector2(200, 400)
+collision_mask = 22
+script = ExtResource("3_6wr5o")
+
+[node name="BossContainer" type="Node2D" parent="." unique_id=316855461]
+position = Vector2(900, 400)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1839584704 instance=ExtResource("4_vi6v3")]
+layer = 10
+script = ExtResource("5_cwigj")

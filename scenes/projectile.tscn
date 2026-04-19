@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ProjectileController.cs" id="1_c8fcr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q3m7n"]
+size = Vector2(12, 6)
+
+[node name="Projectile" type="Area2D" unique_id=374386055]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_c8fcr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1529273901]
+scale = Vector2(0.3, 0.3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1279544489]
+shape = SubResource("RectangleShape2D_q3m7n")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=437102455]
+rect = Rect2(-8, -4, 16, 8)

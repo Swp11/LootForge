@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/FarmingScene.cs" id="1_2gb4t"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_sttdm"]
+[ext_resource type="Script" path="res://scripts/PlayerController.cs" id="3_nuhvp"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="4_1n404"]
+[ext_resource type="Script" path="res://scripts/HUDController.cs" id="5_g8kfs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qrgrl"]
+size = Vector2(4000, 40)
+
+[node name="Farming" type="Node2D" unique_id=67631417]
+script = ExtResource("1_2gb4t")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=129058560]
+z_index = -10
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1866103149]
+position = Vector2(640, 530)
+collision_layer = 16
+
+[node name="@CollisionShape2D@2" type="CollisionShape2D" parent="Ground" unique_id=1380118931]
+shape = SubResource("RectangleShape2D_qrgrl")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=251911664 instance=ExtResource("2_sttdm")]
+position = Vector2(200, 480)
+collision_mask = 22
+script = ExtResource("3_nuhvp")
+
+[node name="WaveSpawner" type="Node2D" parent="." unique_id=997454951]
+
+[node name="ProjectileContainer" type="Node2D" parent="." unique_id=1466446288]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1839584704 instance=ExtResource("4_1n404")]
+layer = 10
+script = ExtResource("5_g8kfs")

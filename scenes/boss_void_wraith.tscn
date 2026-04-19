@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/BossVoidWraith.cs" id="1_7rfal"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5nad3"]
+radius = 35.0
+height = 90.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w1nn0"]
+size = Vector2(70, 100)
+
+[node name="Boss_VoidWraith" type="CharacterBody2D" unique_id=1348431016]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_7rfal")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=800226338]
+scale = Vector2(2, 2)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=562291034]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1715598348]
+shape = SubResource("CapsuleShape2D_5nad3")
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=852947878]
+collision_layer = 0
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=966044279]
+shape = SubResource("RectangleShape2D_w1nn0")
+
+[node name="CloneContainer" type="Node2D" parent="." unique_id=1845488294]

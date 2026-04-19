@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ForgeScene.cs" id="1_huql2"]
+
+[node name="Forge" type="Control" unique_id=1490554411]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_huql2")
+
+[node name="PanelsContainer" type="HBoxContainer" parent="." unique_id=1093563016]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 4
+
+[node name="InventoryPanel" type="PanelContainer" parent="PanelsContainer" unique_id=1273235679]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="InventoryList" type="ItemList" parent="PanelsContainer/InventoryPanel" unique_id=1835754270]
+layout_mode = 2
+
+[node name="AnvilPanel" type="PanelContainer" parent="PanelsContainer" unique_id=1682214859]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AnvilVBox" type="VBoxContainer" parent="PanelsContainer/AnvilPanel" unique_id=723542828]
+layout_mode = 2
+
+[node name="AnvilRecipeName" type="Label" parent="PanelsContainer/AnvilPanel/AnvilVBox" unique_id=330381720]
+layout_mode = 2
+text = "Select a recipe"
+horizontal_alignment = 1
+
+[node name="ForgeButton" type="Button" parent="PanelsContainer/AnvilPanel/AnvilVBox" unique_id=935428273]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+text = "FORGE"
+
+[node name="DismantleButton" type="Button" parent="PanelsContainer/AnvilPanel/AnvilVBox" unique_id=1713341970]
+layout_mode = 2
+text = "Dismantle"
+
+[node name="RecipeBookPanel" type="PanelContainer" parent="PanelsContainer" unique_id=949201685]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RecipeBook" type="ItemList" parent="PanelsContainer/RecipeBookPanel" unique_id=1870929257]
+layout_mode = 2
