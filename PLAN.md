@@ -107,8 +107,8 @@ All systems implemented together as interconnected autoloads and scene scripts.
 |---|------|--------|
 | 0 | Stage 1: Visual target (reference.png) | ⚠️ BLOCKED (API credits) |
 | 1 | Stage 2: PLAN.md | ✅ DONE |
-| 2 | Stage 3: Scaffold (project.godot, .csproj, STRUCTURE.md, stubs) | 🔄 IN PROGRESS |
-| 3 | Stage 4: CLAUDE.md | ⬜ TODO |
+| 2 | Stage 3: Scaffold (project.godot, .csproj, STRUCTURE.md, stubs) | ✅ DONE |
+| 3 | Stage 4: CLAUDE.md | ✅ DONE |
 | 4 | Stage 5: Asset generation | ⚠️ BLOCKED (API credits) |
 | 5 | Risk Task 1: Boss phase system | ⬜ TODO |
 | 6 | Risk Task 2: Sprite animations | ⬜ TODO |
